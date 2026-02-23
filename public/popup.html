@@ -9,15 +9,24 @@
     <div class="app">
       <div class="header">
         <div class="header-row">
-          <p class="title">Curtin Calendar</p>
+          <!-- title-group holds the logo, name, and beta badge side by side -->
+          <div class="title-group">
+            <img src="icons/curtin-crest.webp" alt="Curtin crest" class="curtin-logo" />
+            <p class="title">Curtin Calendar</p>
+            <!-- beta-badge is hidden by default; JS adds body.beta to reveal it -->
+            <span class="beta-badge">Beta</span>
+          </div>
           <button id="theme-toggle" class="theme-toggle">🌙</button>
         </div>
-        <p class="subtitle">Export your timetable in one click</p>
+        <p class="subtitle">Timetable to .ics converter</p>
       </div>
 
-      <div class="instructions">
-        <p>Open <strong>My Classes</strong> in eStudent, select a semester, and click Download.</p>
-      </div>
+      <ol class="instructions">
+        <!-- "My Classes" is a button styled as an inline link; JS opens eStudent -->
+        <li>Open <button class="inline-link" id="open-estudent">My Classes</button> in eStudent</li>
+        <li>Select your semester and click <strong>Download</strong></li>
+        <li><strong>Import</strong> the downloaded file to your calendar</li>
+      </ol>
 
       <div class="semester-toggle">
         <label class="toggle-option">
@@ -30,14 +39,39 @@
         </label>
       </div>
 
-      <p id="note">This window may close — your download will still complete</p>
-
       <div class="button-container">
-        <div class="loader" id="loader"></div>
-        <button id="download" class="button">Download</button>
+        <!-- loader-area: shown while scraping; hidden when idle -->
+        <div class="loader-area" id="loader-area">
+          <div class="loader" id="loader"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+          <p class="progress-text" id="progress-text">Starting…</p>
+          <p class="progress-note">This window may close — your download will still complete</p>
+          <!-- Cancel resets the session and returns to idle -->
+          <button class="cancel-btn" id="cancel">Cancel</button>
+        </div>
+
+        <!-- success-area: briefly shown after a successful download -->
+        <div class="success-area" id="success-area">
+          <div class="success-check">✓</div>
+          <p class="success-text">Download complete!</p>
+        </div>
+
+        <!-- download button with inline SVG download icon -->
+        <button id="download" class="button">
+          <svg class="download-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v8M5 7l3 3 3-3"/>
+            <path d="M3 13h10"/>
+          </svg>
+          Download
+        </button>
       </div>
 
       <p id="error">⛔ An error occurred</p>
+
+      <!-- Version number injected by JS from the manifest -->
+      <p class="version" id="version"></p>
     </div>
     <script src="popup.js"></script>
   </body>
