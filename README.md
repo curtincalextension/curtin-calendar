@@ -3,6 +3,7 @@
 Export your Curtin timetable to an ICS file in one click.
 
 [**Install from the Chrome Web Store**](https://chromewebstore.google.com/detail/gkofldgdkkcidpjikkoemccchhjhdlip) · [Privacy policy](https://curtincalextension.github.io/curtin-calendar/privacy-policy.html) · [Report an issue](https://github.com/curtincalextension/curtin-calendar/issues)
+
 > This is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Curtin University.
 
 ## Features
