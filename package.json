@@ -2,6 +2,14 @@
   "name": "curtin-calendar",
   "version": "0.4.2",
   "description": "Export your Curtin timetable to ICS with room locations, Google Maps, and Curtin campus map links.",
+  "homepage": "https://github.com/curtincalextension/curtin-calendar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/curtincalextension/curtin-calendar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/curtincalextension/curtin-calendar/issues"
+  },
   "license": "GPL-3.0-only",
   "private": true,
   "scripts": {
